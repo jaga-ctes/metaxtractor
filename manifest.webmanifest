@@ -1,0 +1,67 @@
+{
+  "id": "/app/",
+  "name": "MetaXtractor",
+  "short_name": "MetaXtractor",
+  "description": "Metadatos y hash de archivos en entorno local. No sube los archivos y funciona sin conexión.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "/app/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b2530",
+  "theme_color": "#0b2530",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/iconos/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/iconos/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/iconos/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/iconos/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/img/captura-informe.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Hash y metadatos de una foto de ejemplo"
+    },
+    {
+      "src": "/img/captura-indicios.webp",
+      "sizes": "780x1688",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Avisos e indicios de modificación"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Instalar, verificar y ayuda",
+      "short_name": "Ayuda",
+      "url": "/"
+    }
+  ]
+}

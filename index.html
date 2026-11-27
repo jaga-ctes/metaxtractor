@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PYaAYLnfxRUfgxw3bZ5+wWLUO8IcKkeQ8I/BYAkQTSY='; style-src 'sha256-OKECS/2UbzNahj5ku/C0Wikl0mdhz35pbDKu54Hpwwg='; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b2530">
+<title>MetaXtractor · Metadatos y hash de archivos, sin subirlos</title>
+<meta name="description" content="App gratis para ver los metadatos, el hash SHA-256 y los indicios de modificación de fotos, videos, PDF, documentos y correos. Funciona sin conexión y no envía tus archivos a ningún lado.">
+<link rel="canonical" href="https://metaxtractor.vercel.app/">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/iconos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/iconos/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/iconos/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="MetaXtractor">
+<meta property="og:title" content="MetaXtractor · Mirá lo que tus archivos dicen de sí mismos">
+<meta property="og:description" content="Metadatos, hash SHA-256 e indicios de modificación de fotos, videos, PDF, documentos y correos. Gratis, sin conexión y sin subir archivos.">
+<meta property="og:url" content="https://metaxtractor.vercel.app/">
+<meta property="og:image" content="https://metaxtractor.vercel.app/img/vista-previa-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaXtractor: metadatos y hash de archivos en entorno local">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetaXtractor","softwareVersion":"1.0.0","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, iOS, Windows, macOS, Linux (navegador web)","inLanguage":"es-AR","url":"https://metaxtractor.vercel.app/","downloadUrl":"https://metaxtractor.vercel.app/descargas/metaxtractor-1.0.0.html","offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"author":{"@type":"Organization","name":"Jagā Soluciones Informáticas","url":"https://jagasoluciones.com"},"description":"Metadatos, hash SHA-256 e indicios de modificación de archivos, calculados en el navegador sin subirlos."}</script>
+<style>@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url(/fuentes/barlow-condensed-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:700;font-display:swap;src:url(/fuentes/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400;font-display:swap;src:url(/fuentes/atkinson-hyperlegible-next-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--papel:#f6f4ef;--superficie:#fffefb;--tinta:#14212b;--suave:#4b5964;--linea:#d8d2c4;--acento:#0b5f73;--acento-tinta:#fff;--noche:#0b2530;--noche2:#0f3140;--cian:#6cc6dc;--cian-tinta:#06222a;--blanco:#eef6f8;--media:#6f4b00;--media-fondo:#fbf1d3;--ok:#176b36;--sombra:0 1px 2px rgb(20 33 43/.06),0 10px 24px -14px rgb(20 33 43/.28);--radio:16px;--mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--lectura:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--titulo:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--papel:#0f1418;--superficie:#172027;--tinta:#e6ecf0;--suave:#a7b6c1;--linea:#2c3a44;--acento:#6cc6dc;--acento-tinta:#06222a;--media:#f2cf70;--media-fondo:#352b12;--ok:#74d493;--sombra:0 1px 2px rgb(0 0 0/.35),0 12px 26px -14px rgb(0 0 0/.7)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:76px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--lectura)}
+h1,h2,h3{font-family:var(--titulo);font-weight:700;line-height:1.05;letter-spacing:.005em;text-wrap:balance;margin:0}
+p,li,dd{text-wrap:pretty}
+a{color:var(--acento);text-underline-offset:3px}
+code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saltar{position:absolute;left:12px;top:-60px;z-index:20;background:var(--superficie);color:var(--tinta);padding:10px 14px;border-radius:10px}
+.saltar:focus{top:12px}
+.envase{width:100%;max-width:1120px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+
+/* barra superior */
+.barra{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--noche) 94%,transparent);color:var(--blanco);border-bottom:1px solid rgb(108 198 220/.18)}
+.barra-in{display:flex;align-items:center;gap:16px;min-height:64px;padding-top:env(safe-area-inset-top)}
+.marca{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:700 1.45rem/1 var(--titulo);min-height:44px}
+.logo{width:34px;height:34px;color:var(--cian);flex:none}
+.barra nav{margin-left:auto}
+.barra ul{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.barra nav a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--blanco);text-decoration:none;border-radius:8px;font-size:.95rem}
+.barra nav a:hover{background:rgb(108 198 220/.14)}
+@media (max-width:860px){.barra nav{display:none}.barra .boton{margin-left:auto}}
+
+/* botones */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:2px solid var(--acento);border-radius:12px;background:var(--acento);color:var(--acento-tinta);font:700 1rem/1.2 var(--lectura);text-decoration:none;text-align:center;cursor:pointer}
+.boton.secundario{background:transparent;color:var(--acento)}
+.boton.chico{min-height:44px;padding:6px 14px;font-size:.92rem}
+.barra .boton,.heroe .boton{border-color:var(--cian);background:var(--cian);color:var(--cian-tinta)}
+.heroe .boton.secundario{background:transparent;color:var(--blanco)}
+.boton.grande{min-height:56px;padding:12px 24px;font-size:1.08rem}
+@media (prefers-reduced-motion:no-preference){.boton{transition:transform .12s ease}.boton:active{transform:scale(.98)}}
+
+/* héroe con filigrana: el motivo de la marca */
+.heroe{position:relative;overflow:hidden;background:var(--noche);color:var(--blanco)}
+.heroe::before{content:"";position:absolute;right:-260px;top:-180px;width:900px;height:900px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 17px,rgb(108 198 220/.10) 17px 18.5px)}
+.heroe-in{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.sello{display:inline-block;margin:0 0 14px;padding:4px 12px;border:1px solid rgb(108 198 220/.5);border-radius:999px;color:var(--cian);font-weight:700;font-size:.9rem;letter-spacing:.03em}
+h1{font-size:clamp(2.6rem,6.4vw,4.6rem);text-transform:uppercase}
+h1 span{display:block;color:var(--cian)}
+.bajada{max-width:60ch;margin:18px 0 0;font-size:1.12rem;color:#d3e3e8}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.abrir{margin:14px 0 0;color:#d3e3e8}
+.abrir a{color:var(--cian);font-weight:700}
+.estado{min-height:1.4em;margin:6px 0 0;color:var(--cian);font-weight:700}
+.fichas{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+.fichas li{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1px solid rgb(108 198 220/.35);border-radius:999px;background:rgb(255 255 255/.04);font-weight:700}
+.fichas svg{width:20px;height:20px;fill:none;stroke:var(--cian);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.telefono{margin:0;justify-self:center}
+.marco{width:min(330px,72vw);aspect-ratio:390/844;padding:12px;border-radius:46px;background:#070f13;box-shadow:0 0 0 2px #2a4652,0 30px 60px -20px rgb(0 0 0/.7)}
+.pantalla{width:100%;height:100%;overflow:hidden;border-radius:36px;background:#0f1418}
+.pantalla img{display:block;width:100%;height:auto}
+.telefono figcaption{margin-top:12px;text-align:center;font-size:.85rem;color:#a9c3cc;max-width:330px}
+.cinta{height:14px;background:repeating-linear-gradient(135deg,var(--cian) 0 12px,var(--noche) 12px 24px)}
+@media (max-width:860px){.heroe-in{grid-template-columns:1fr;padding-top:36px;padding-bottom:40px}.telefono{order:2}}
+
+/* secciones */
+.seccion{padding:64px 0}
+.seccion.alterna{background:var(--superficie)}
+.seccion h2{font-size:clamp(2rem,4.4vw,3rem);text-transform:uppercase;margin-bottom:12px}
+.intro{max-width:68ch;margin:0 0 28px;color:var(--suave);font-size:1.06rem}
+.consejo{max-width:80ch;margin:28px 0 0;padding:14px 18px;border-radius:12px;background:var(--media-fondo);border-left:6px solid var(--media)}
+.tarjeta,.informe,.grilla li,.pasos li,.faq details{background:var(--superficie);border-radius:var(--radio);box-shadow:var(--sombra)}
+.alterna .tarjeta,.alterna .grilla li,.alterna .faq details{background:var(--papel)}
+
+/* informe de ejemplo */
+.informe{padding:22px;max-width:980px}
+.informe h3{font-size:1.5rem;margin-bottom:12px}
+.informe h4{margin:18px 0 8px;font-size:1rem}
+.hash{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 14px 12px 22px;border-radius:12px;background:var(--papel);border:1px solid var(--linea);overflow:hidden}
+.hash::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:repeating-linear-gradient(135deg,var(--acento) 0 5px,transparent 5px 9px)}
+.etiqueta{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--suave)}
+.hash code{flex:1 1 280px;min-width:0}
+.coincide{margin:10px 0 0;color:var(--ok);font-weight:700}
+.informe-col{display:grid;grid-template-columns:1.2fr 1fr;gap:10px 28px}
+.niveles{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.niveles li{display:flex;gap:12px;padding:10px 14px;border-radius:10px;background:var(--media-fondo);font-size:.95rem}
+.nivel{flex:none;min-width:5em;font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--media);padding-top:2px}
+.resumen{margin:0}
+.resumen div{padding:8px 0;border-top:1px solid var(--linea)}
+.resumen dt{font-weight:700;color:var(--suave);font-size:.9rem}
+.resumen dd{margin:2px 0 0}
+.resumen small{color:var(--suave)}
+.nota{margin:18px 0 0;color:var(--suave);font-size:.95rem}
+@media (max-width:760px){.informe-col{grid-template-columns:1fr}}
+
+/* grillas */
+.grilla{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0;padding:0;list-style:none}
+.grilla li{padding:20px}
+.grilla h3{font-size:1.5rem;margin-bottom:6px;color:var(--acento)}
+.grilla p{margin:0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tarjeta{display:flex;flex-direction:column;align-items:flex-start;padding:22px}
+.tarjeta h3{font-size:1.6rem}
+.tarjeta ol{padding-left:1.2em;margin:12px 0 16px}
+.tarjeta li+li{margin-top:6px}
+.tarjeta .boton{margin-top:auto}
+.aviso-chico{margin:12px 0 0;font-size:.88rem;color:var(--suave)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px}
+.dos h3{font-size:1.4rem;margin-bottom:10px}
+.grande-hash{max-width:980px}
+.grande-hash code{font-size:1rem}
+.comandos{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.comandos li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:var(--papel);border:1px solid var(--linea)}
+.comandos span{font-size:.85rem;font-weight:700;color:var(--suave)}
+.huellas{width:100%;border-collapse:collapse;font-size:.88rem;table-layout:fixed}
+.huellas th,.huellas td{text-align:left;vertical-align:top;padding:8px 6px 8px 0;border-top:1px solid var(--linea);overflow-wrap:anywhere}
+.huellas thead th{color:var(--suave)}
+.huellas th{width:38%}
+@media (max-width:900px){.grilla,.tres{grid-template-columns:1fr 1fr}.dos{grid-template-columns:1fr}}
+@media (max-width:620px){.grilla,.tres{grid-template-columns:1fr}}
+
+/* pasos, listas y preguntas */
+.pasos{counter-reset:paso;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.pasos li{position:relative;padding:20px 20px 20px 74px;counter-increment:paso}
+.pasos li::before{content:counter(paso);position:absolute;left:20px;top:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acento);color:var(--acento-tinta);font:700 1.3rem/1 var(--titulo)}
+.pasos h3{font-size:1.4rem;margin-bottom:6px}
+.pasos p{margin:0}
+@media (max-width:760px){.pasos{grid-template-columns:1fr}}
+.lista-check{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:80ch}
+.lista-check li{position:relative;padding-left:34px}
+.lista-check li::before{content:"";position:absolute;left:0;top:.25em;width:22px;height:22px;border-radius:50%;border:2px solid var(--acento);background:radial-gradient(circle,var(--acento) 0 4px,transparent 5px)}
+.alcance{max-width:80ch;margin:0;font-size:1.06rem}
+.faq{display:grid;gap:10px;max-width:900px}
+.faq details{padding:0 18px}
+.faq summary{display:flex;align-items:center;min-height:56px;cursor:pointer;font-weight:700}
+.faq p{margin:0 0 16px}
+
+/* pie */
+.pie{background:var(--noche);color:#d3e3e8;font-size:.92rem}
+.pie a{color:var(--cian)}
+.pie-in{padding-top:28px;padding-bottom:max(28px,env(safe-area-inset-bottom))}
+.pie p{margin:0 0 8px}
+.creditos{color:#a9c3cc;font-size:.85rem}
+@media (prefers-contrast:more){.tarjeta,.informe,.grilla li,.pasos li,.faq details{border:2px solid var(--tinta);box-shadow:none}.heroe::before{display:none}}
+@media print{.barra,.acciones,.abrir,.cinta,.heroe::before,[data-instalar],[data-copiar]{display:none}.heroe,.pie{background:#fff;color:#000}h1 span{color:#000}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="envase barra-in">
+    <a class="marca" href="/" aria-label="MetaXtractor, inicio">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="24" cy="24" r="7" fill="currentColor"/></svg>
+      <span>MetaXtractor</span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#instalar">Instalar</a></li>
+        <li><a href="#verificar">Verificar</a></li>
+        <li><a href="#manual">Cómo se usa</a></li>
+        <li><a href="#privacidad">Privacidad</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a class="boton chico" href="/app/">Abrir la app</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="heroe" aria-labelledby="titulo">
+    <div class="envase heroe-in">
+      <div class="heroe-texto">
+        <p class="sello">Versión 1.0.0 · gratis</p>
+        <h1 id="titulo">Mirá lo que tus archivos dicen de sí mismos <span>sin subirlos a ningún lado</span></h1>
+        <p class="bajada">MetaXtractor calcula el hash (SHA-256) y lee los metadatos de fotos, videos, PDF, documentos y correos: qué fechas, equipo, ubicación y autores declara cada archivo, y si quedaron rastros de edición. Todo pasa en tu teléfono o tu computadora: no envía nada y funciona sin conexión.</p>
+        <div class="acciones">
+          <button id="instalar-android" class="boton grande" type="button">Instalar en el teléfono</button>
+          <a class="boton grande secundario" href="/descargas/metaxtractor-1.0.0.html" download>Descargar para la computadora</a>
+        </div>
+        <p class="abrir"><a href="/app/">Abrila en el navegador</a> y probala sin instalar nada.</p>
+        <p id="estado-instalacion" class="estado" role="status"></p>
+        <ul class="fichas" aria-label="Características">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Gratis</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M8.5 16.5a5 5 0 017 0M5 13a10 10 0 015-2.8M14.5 10.3A10 10 0 0119 13M2 9.5a14 14 0 014.5-2.9M12 20h.01"/></svg>Sin conexión</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4M3 3l18 18"/></svg>No sube archivos</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0111-5.7M16 16l5 5M21 16l-5 5"/></svg>Sin cuentas</li>
+        </ul>
+      </div>
+      <figure class="telefono">
+        <div class="marco">
+          <div class="pantalla">
+            <img src="/img/app-indicios-oscuro.webp" width="780" height="1688" alt="MetaXtractor en un teléfono: avisos e indicios de modificación de una foto de ejemplo, como un programa de edición registrado y una fecha de modificación posterior a la captura." fetchpriority="high" decoding="async">
+          </div>
+        </div>
+        <figcaption>Captura real de la app con un archivo de ejemplo (datos inventados).</figcaption>
+      </figure>
+    </div>
+  </section>
+  <div class="cinta" aria-hidden="true"></div>
+
+  <section class="seccion" aria-labelledby="ejemplo-t">
+    <div class="envase">
+      <h2 id="ejemplo-t">Así se ve el informe de una foto</h2>
+      <p class="intro">Una foto de ejemplo, con datos inventados. Para tus archivos, MetaXtractor muestra lo mismo: qué dice el archivo, qué no se pudo leer y qué conviene revisar.</p>
+      <article class="informe" aria-label="Informe de ejemplo">
+        <h3>foto_reclamo.jpg</h3>
+        <div class="hash"><span class="etiqueta">SHA-256</span><code>e351314e59dc7c2f4dd35a37a7a76bd32eb56ba301006378dc887d25c5810801</code></div>
+        <p class="coincide">✔ Coincide con el hash esperado (SHA-256)</p>
+        <div class="informe-col">
+          <div>
+            <h4>Avisos</h4>
+            <ul class="niveles">
+              <li class="media"><span class="nivel"><span aria-hidden="true">●</span> Media</span><span>El archivo contiene coordenadas GPS (dónde se tomó o generó). Tenelo en cuenta antes de compartirlo.</span></li>
+            </ul>
+            <h4>Indicios de modificación</h4>
+            <ul class="niveles">
+              <li class="media"><span class="nivel"><span aria-hidden="true">●</span> Media</span><span>Registra un programa de edición: «GIMP 2.10.38».</span></li>
+              <li class="media"><span class="nivel"><span aria-hidden="true">●</span> Media</span><span>La fecha de modificación EXIF es 19 días posterior a la de captura.</span></li>
+              <li class="media"><span class="nivel"><span aria-hidden="true">●</span> Media</span><span>Las dimensiones declaradas en EXIF (4000 × 3000) no coinciden con las reales (1600 × 1200).</span></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Resumen</h4>
+            <dl class="resumen">
+              <div><dt>Creado</dt><dd>2026-10-14 09:12:30 -03:00 <small>· EXIF, fecha de captura</small></dd></div>
+              <div><dt>Modificado</dt><dd>2026-11-02 18:40:11 -03:00 <small>· EXIF</small></dd></div>
+              <div><dt>Equipo o programa</dt><dd>Fotón X20 Pro · GIMP 2.10.38</dd></div>
+              <div><dt>Ubicación GPS</dt><dd>-27.469200, -58.830600 (altitud 55 m)</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p class="nota">Los indicios son señales a revisar, no prueba de alteración: cada uno puede tener una explicación inocente. Y que no aparezca ninguno no prueba que un archivo sea original.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="seccion alterna" aria-labelledby="lee-t">
+    <div class="envase">
+      <h2 id="lee-t">Qué archivos lee</h2>
+      <ul class="grilla">
+        <li><h3>Fotos</h3><p>JPG, HEIC, WebP, PNG, TIFF y AVIF: fecha de captura con su huso, equipo, ubicación GPS, miniatura embebida, XMP e IPTC. En fotos con video («foto en movimiento») lee también el video.</p></li>
+        <li><h3>Videos</h3><p>MP4, MOV y M4A: fechas, duración, dimensiones, equipo, programa y ubicación.</p></li>
+        <li><h3>PDF</h3><p>Autor, programa, fechas, páginas, versiones guardadas, JavaScript, adjuntos y firmas. Lee también los PDF cifrados sin contraseña de apertura.</p></li>
+        <li><h3>Documentos</h3><p>Word, Excel, PowerPoint y LibreOffice: autores, quién comentó y quién hizo cada cambio registrado, macros y propiedades personalizadas.</p></li>
+        <li><h3>Correos</h3><p>Archivos .eml: remitente, recorrido de servidores, autenticación (SPF, DKIM, DMARC) y adjuntos con su hash. Avisa adjuntos con doble extensión o con macros.</p></li>
+        <li><h3>Cualquier archivo</h3><p>Hash SHA-256 y, si lo pedís, SHA-512, SHA-1 y MD5. Compara con el hash esperado o con una lista completa, también de una carpeta.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" id="instalar" aria-labelledby="instalar-t">
+    <div class="envase">
+      <h2 id="instalar-t">Instalala en el teléfono o llevala a la computadora</h2>
+      <p class="intro">Es una app web: se instala desde el navegador, sin tiendas ni cuentas. Una vez instalada, abre sin conexión.</p>
+      <div class="tres">
+        <article class="tarjeta" id="instalar-telefono">
+          <h3>Android</h3>
+          <ol>
+            <li>Abrí <strong>metaxtractor.vercel.app</strong> en Chrome.</li>
+            <li>Tocá <strong>Instalar en el teléfono</strong>, o en el menú ⋮ elegí <strong>Instalar app</strong> (en algunos teléfonos, <strong>Agregar a la pantalla principal</strong>).</li>
+            <li>Abrila desde el ícono, como cualquier app.</li>
+          </ol>
+          <button class="boton" type="button" data-instalar>Instalar en el teléfono</button>
+        </article>
+        <article class="tarjeta" id="instalar-iphone">
+          <h3>iPhone y iPad</h3>
+          <ol>
+            <li>Abrí la página en <strong>Safari</strong>.</li>
+            <li>Tocá <strong>Compartir</strong> y elegí <strong>Agregar a inicio</strong>.</li>
+            <li>Abrila desde el ícono de la pantalla de inicio.</li>
+          </ol>
+          <p class="aviso-chico">Safari puede borrar los datos guardados de las apps web que no usás por un tiempo. MetaXtractor no guarda tus archivos, así que no perdés nada.</p>
+        </article>
+        <article class="tarjeta" id="instalar-compu">
+          <h3>Computadora</h3>
+          <ol>
+            <li>En Chrome o Edge, tocá el ícono de instalación de la barra de direcciones.</li>
+            <li>O descargá el archivo y abrilo con doble clic: funciona desde el disco, sin instalar nada.</li>
+          </ol>
+          <a class="boton" href="/descargas/metaxtractor-1.0.0.html" download>Descargar metaxtractor-1.0.0.html</a>
+          <p class="aviso-chico">208 KB · versión 1.0.0. El archivo descargado no se actualiza solo.</p>
+        </article>
+      </div>
+      <p class="consejo"><strong>En el teléfono, elegí los archivos desde «Archivos» o «Examinar», no desde la galería.</strong> La galería puede entregar una copia sin ubicación o convertida (por ejemplo, de HEIC a JPEG), y lo analizado ya no sería el original.</p>
+    </div>
+  </section>
+
+  <section class="seccion alterna" id="verificar" aria-labelledby="verificar-t">
+    <div class="envase">
+      <h2 id="verificar-t">Comprobá que lo que descargás es el original</h2>
+      <p class="intro">La huella SHA-256 identifica un archivo byte por byte: si alguien lo cambia, la huella cambia. Esta es la del archivo para la computadora:</p>
+      <div class="hash grande-hash"><span class="etiqueta">SHA-256 · metaxtractor-1.0.0.html</span><code id="huella">426e7209a549b6054716deb7a91c53ca45a6ef6c6572977ff7ee4ea1a375ff12</code><button class="boton chico secundario" type="button" data-copiar="huella">Copiar</button></div>
+      <div class="dos">
+        <div>
+          <h3>Calculala en tu equipo</h3>
+          <ul class="comandos">
+            <li><span>Windows (PowerShell)</span><code>Get-FileHash .\metaxtractor-1.0.0.html -Algorithm SHA256</code></li>
+            <li><span>macOS</span><code>shasum -a 256 metaxtractor-1.0.0.html</code></li>
+            <li><span>Linux</span><code>sha256sum metaxtractor-1.0.0.html</code></li>
+          </ul>
+          <p>O con la propia herramienta: arrastrá el archivo descargado y pegá la huella en «Hash esperado». Todas las huellas están en <a href="/SHA256SUMS.txt">SHA256SUMS.txt</a>, listas para <code>sha256sum -c</code>.</p>
+        </div>
+        <div>
+          <h3>La app instalable</h3>
+          <p>Es el mismo programa con tres agregados para poder instalarse: el enlace al manifest, los íconos y el permiso para cargar, solo desde este sitio, su service worker (que la guarda para usarla sin conexión) y sus íconos.</p>
+          <table class="huellas">
+            <caption class="sr">Huellas SHA-256 de los archivos de la app instalable</caption>
+            <thead><tr><th scope="col">Archivo</th><th scope="col">SHA-256</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>/app/</code></th><td><code>5f463d88bef67368f9acea61bdc05b8e7f2ea42fed64734041cc2503aa7ba8e2</code></td></tr>
+              <tr><th scope="row"><code>/sw.js</code></th><td><code>6dd5816f48f9b9ec5fa3a41dd951711c4f800af45afc4a6b744bc4ff56003ec0</code></td></tr>
+              <tr><th scope="row"><code>/manifest.webmanifest</code></th><td><code>63fb8e31b955a40eedcaabc848ea7c62d79024041493cc4bf60a8d2794ef952e</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="manual" aria-labelledby="manual-t">
+    <div class="envase">
+      <h2 id="manual-t">Cómo se usa</h2>
+      <ol class="pasos">
+        <li><h3>Elegí los archivos</h3><p>Tocá <strong>Elegir archivos</strong>, arrastralos o elegí una carpeta entera. Se analizan uno por uno; ninguno sale del equipo.</p></li>
+        <li><h3>Mirá el hash y el resumen</h3><p>Cada archivo muestra su SHA-256 y un resumen común: cuándo se creó y modificó, autor, equipo o programa y ubicación GPS, con la fuente de cada dato. Las fechas se muestran tal como figuran en el archivo, con su huso.</p></li>
+        <li><h3>Revisá avisos e indicios</h3><p>Los <strong>avisos</strong> marcan riesgos y datos ocultos (alta, media o baja). Los <strong>indicios de modificación</strong> señalan rastros de edición: un programa registrado, fechas que no cierran, versiones guardadas de un PDF.</p></li>
+        <li><h3>Compará y guardá el informe</h3><p>Pegá el hash esperado o cargá una lista (sha256sum, md5sum, certutil) para saber si el archivo es el mismo. Descargá el informe en JSON, TXT o PDF.</p></li>
+      </ol>
+      <p class="consejo">La lectura dice siempre si fue <strong>completa</strong>, <strong>parcial</strong> o si el formato no se puede leer. Así distinguís «el archivo no tiene ese dato» de «no se pudo leer».</p>
+    </div>
+  </section>
+
+  <section class="seccion alterna" id="privacidad" aria-labelledby="privacidad-t">
+    <div class="envase">
+      <h2 id="privacidad-t">Tus archivos no salen de tu equipo</h2>
+      <ul class="lista-check">
+        <li><strong>Sin servidor ni cuentas.</strong> El análisis se hace en tu navegador. No hay registro ni inicio de sesión.</li>
+        <li><strong>Sin conexiones.</strong> La política de seguridad de la página (CSP) bloquea cualquier envío de datos. Comprobalo: desconectá internet y seguí usándola.</li>
+        <li><strong>Sin analíticas, publicidad ni cookies.</strong> Ni en la app ni en este sitio.</li>
+        <li><strong>Sin librerías de terceros.</strong> Un solo archivo, con su huella publicada.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="alcance-t">
+    <div class="envase">
+      <h2 id="alcance-t">Una ayuda técnica, no una pericia</h2>
+      <p class="alcance">El informe de MetaXtractor es técnico y orientativo: no constituye pericia judicial ni la reemplaza. El hash permite detectar cambios posteriores en un archivo; no prueba su origen, autoría ni fecha. Los metadatos pueden faltar o haber sido modificados, y la ausencia de un dato, aviso o indicio no demuestra que no exista.</p>
+    </div>
+  </section>
+
+  <section class="seccion alterna" id="preguntas" aria-labelledby="preguntas-t">
+    <div class="envase">
+      <h2 id="preguntas-t">Preguntas frecuentes</h2>
+      <div class="faq">
+        <details><summary>¿Mis archivos se suben a algún servidor?</summary><p>No. Se leen dentro de tu navegador, y la página tiene bloqueada cualquier conexión. Podés comprobarlo usándola sin internet.</p></details>
+        <details><summary>¿Funciona sin internet?</summary><p>Sí. Instalada, abre sin conexión y se actualiza sola la próxima vez que la abrís con internet. El archivo para la computadora funciona desde el disco y no se actualiza.</p></details>
+        <details><summary>¿Sirve como prueba en un juicio?</summary><p>Es un informe técnico orientativo, no una pericia. Te ayuda a documentar qué dice un archivo y su hash en un momento dado, y a decidir qué revisar con un perito.</p></details>
+        <details><summary>¿Qué pasa si elijo una foto desde la galería del teléfono?</summary><p>El sistema puede entregar una copia: sin ubicación, convertida de HEIC a JPEG o con otro nombre. El hash y los metadatos serían los de esa copia. Para el original, elegí desde «Archivos» o «Examinar».</p></details>
+        <details><summary>¿Por qué ofrece MD5 y SHA-1?</summary><p>Solo para comparar con listas de hashes antiguas. Son algoritmos rotos: no sirven para demostrar que un archivo no fue manipulado. Para eso, SHA-256.</p></details>
+        <details><summary>¿Qué no hace?</summary><p>No pide contraseñas de PDF, no valida firmas digitales ni DKIM, no lee archivos .doc o .xls antiguos ni GIF, y no borra metadatos. Cuando no puede leer algo, lo dice.</p></details>
+        <details><summary>¿Por qué no está en Play Store ni en App Store?</summary><p>Es una app web: se instala desde el navegador, sin cuentas ni tiendas, y lo que corre es el mismo archivo cuya huella podés verificar.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>Nada. MetaXtractor es gratis.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envase pie-in">
+    <p><strong>MetaXtractor 1.0.0</strong> · 27 de noviembre de 2026 · <a href="/SHA256SUMS.txt">SHA256SUMS.txt</a> · <a href="#verificar">Huellas</a></p>
+    <p>Diseñado por Jagā Soluciones Informáticas · <a href="https://jagasoluciones.com" rel="noopener noreferrer">jagasoluciones.com</a></p>
+    <p class="creditos">Tipografías Barlow Condensed y Atkinson Hyperlegible Next, con licencia SIL Open Font License (<a href="/fuentes/OFL-barlow-condensed.txt">Barlow</a>, <a href="/fuentes/OFL-atkinson-hyperlegible-next.txt">Atkinson</a>).</p>
+  </div>
+</footer>
+<script>(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const estado = $('estado-instalacion');
+const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let diferido = null;
+
+/* instalación: Chrome y Edge ofrecen su propia ventana; si no la ofrecen, se muestran los pasos */
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); diferido = e; });
+window.addEventListener('appinstalled', () => { diferido = null; estado.textContent = 'MetaXtractor quedó instalada. Abrila desde su ícono.'; });
+for (const b of [$('instalar-android'), ...document.querySelectorAll('[data-instalar]')]) {
+  b.addEventListener('click', async () => {
+    if (diferido) {
+      const d = diferido;
+      diferido = null;
+      d.prompt();
+      const r = await d.userChoice;
+      estado.textContent = r.outcome === 'accepted' ? 'Instalando MetaXtractor…' : 'Instalación cancelada. Podés instalarla cuando quieras desde el menú del navegador.';
+      return;
+    }
+    const destino = $(ios ? 'instalar-iphone' : 'instalar-telefono');
+    destino.setAttribute('tabindex', '-1');
+    destino.scrollIntoView({ block: 'start' });
+    destino.focus({ preventScroll: true });
+    estado.textContent = ios ? 'En iPhone se instala desde Safari: Compartir y después «Agregar a inicio».' : 'Si no aparece la ventana de instalación, usá el menú del navegador: «Instalar app».';
+  });
+}
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) estado.textContent = 'Estás usando la app instalada.';
+
+/* copiar la huella */
+for (const b of document.querySelectorAll('[data-copiar]')) {
+  b.addEventListener('click', async () => {
+    const code = $(b.dataset.copiar);
+    try { await navigator.clipboard.writeText(code.textContent.trim()); b.textContent = 'Copiado'; }
+    catch (e) { getSelection().selectAllChildren(code); b.textContent = 'Seleccionado: Ctrl+C'; }
+  });
+}
+
+/* guarda el sitio y la app para usarlos sin conexión */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('/sw.js').catch(() => { /* sin instalación: el sitio sigue funcionando */ });
+})();
+</script>
+</body>
+</html>
